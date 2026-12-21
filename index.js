@@ -1,7 +1,7 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 const supabaseClient = require('@supabase/supabase-js');
-const { isValidStateAbbreviation } = require('usa-state-validator');
+
 const dotenv = require('dotenv');
 
 const app = express();
@@ -20,10 +20,11 @@ app.get('/', (req, res) => {
   res.sendFile('public/Customers.html', { root: __dirname });
 });
 
-app.get('/customers', async (req, res) => {
-  console.log('Attempting to get all Customers');
 
-  const { data, error } = await supabase.from('customer').select();
+app.get('/products', async (req, res) => {
+  console.log('Attempting to get all Products');
+
+  const { data, error } = await supabase.from('products').select();
 
   if (error) {
     console.log(`Error: ${JSON.stringify(error)}`);
@@ -37,30 +38,18 @@ app.get('/customers', async (req, res) => {
   }
 });
 
-app.post('/customer', async (req, res) => {
-  console.log('Attempting to add Customer');
+app.post('/products', async (req, res) => {
+  console.log('Attempting to add Product');
   console.log(`Request: ${JSON.stringify(req.body)}`);
 
-  const firstName = req.body.firstName;
-  const lastName = req.body.lastName;
-  const state = req.body.state;
+  const productName = req.body.productName;
 
-  if (!isValidStateAbbreviation(state)) {
-    console.log(`State: ${state} is Invalid`);
-    res.statusCode = 400;
-    res.json({
-      message: `${state} is not a valid 2 Letter Abbreviation for a state`,
-    });
-    return;
-  }
-
+ 
   const { data, error } = await supabase
-    .from('customer')
+    .from('products')
     .insert([
       {
-        customer_first_name: firstName,
-        customer_last_name: lastName,
-        customer_state: state,
+        product_name: productName,
       },
     ])
     .select();
@@ -74,6 +63,31 @@ app.post('/customer', async (req, res) => {
   } else {
     console.log(`Saved Data: ${JSON.stringify(data)}`);
     res.json(data);
+  }
+});
+
+app.get('/vulnerabilities', async (req, res) => {
+  console.log('Attempting to get vulnerabilities from CISA');
+
+  try {
+    const response = await fetch(
+      'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json'
+    );
+
+    if (!response.ok) {
+      throw new Error('Failed to retrieve CISA data');
+    }
+
+    const cisaData = await response.json();
+
+    res.json(cisaData.vulnerabilities);
+
+  } catch (error) {
+    console.log(`Error: ${error.message}`);
+
+    res.status(500).json({
+      message: 'An error occurred when attempting to retrieve vulnerabilities',
+    });
   }
 });
 
