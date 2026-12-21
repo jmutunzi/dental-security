@@ -1,6 +1,8 @@
 
 # Dental Security
 
+Live site: https://dental-security.vercel.app
+
 ## Description
 
 Dental Security helps small dental offices keep track of their products and security risks. It uses CISA data to show known vulnerabilities. The goal is to make cybersecurity information easier to access.
