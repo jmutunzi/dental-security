@@ -1,27 +1,136 @@
-/* STYLE SHEET (style.css)
-   One file for every page, so all pages look the same.
-   Rubric: "contemporary CSS" and "styles look similar on all desktop browsers". */
 
-/* 1. Page basics: body font, background color, margin */
-/* YOUR CODE HERE */
+/* 1. Page basics */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    color: #333;
+}
 
-/* 2. Header and nav: dark blue bar, white links, links in a row (flexbox) */
-/* YOUR CODE HERE */
+/* 2. Header and navigation */
+header {
+    background-color: #123456;
+    color: white;
+    padding: 20px;
+}
 
-/* 3. Main content area: max width and centered */
-/* YOUR CODE HERE */
+header h1 {
+    margin: 0;
+}
 
-/* 4. Cards and boxes: white background, rounded corners, light shadow */
-/* YOUR CODE HERE */
+nav {
+    display: flex;
+    gap: 20px;
+}
 
-/* 5. Dashboard stat boxes: red, blue, yellow like your wireframe */
-/* YOUR CODE HERE */
+nav a {
+    color: white;
+    text-decoration: none;
+}
 
-/* 6. Buttons and form inputs */
-/* YOUR CODE HERE */
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* 3. Main content */
+main {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+/* 4. Cards and boxes */
+.dashboard-top {
+    display: flex;
+    gap: 20px;
+}
+
+.products {
+    flex: 1;
+}
+
+.stats {
+    flex: 2;
+    display: flex;
+    gap: 10px;
+}
+
+.products, .chart, .table {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px #ddd;
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+/* 5. Stat boxes */
+.stat {
+    flex: 1;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.stat:nth-child(1) {
+    background-color: #f8d7da;
+}
+
+.stat:nth-child(2) {
+    background-color: #cce5ff;
+}
+
+.stat:nth-child(3) {
+    background-color: #fff3cd;
+}
+
+.stat p {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* 6. Buttons and inputs */
+input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+button, .button {
+    background-color: #123456;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button:hover {
+    background-color: #245580;
+}
 
 /* 7. Footer */
-/* YOUR CODE HERE */
+footer {
+    background-color: #123456;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
 
-/* 8. Phone screens: a @media rule so boxes stack on small screens */
-/* YOUR CODE HERE */
+/* 8. Small screens */
+@media (max-width: 768px) {
+    .dashboard-top {
+        flex-direction: column;
+    }
+
+    .stats {
+        flex-direction: column;
+    }
+
+    nav {
+        flex-wrap: wrap;
+    }
+}

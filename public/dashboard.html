@@ -1,34 +1,81 @@
-<!-- DASHBOARD PAGE (dashboard.html)
-     Purpose: the main feature of your app. Rubric: "Project Specific Functionality Page".
-     Match your wireframe: product search on the left, stat boxes on the right,
-     chart in the middle, table at the bottom. -->
 
-<!-- 1. Start the HTML page the same way as index.html (head, title, viewport, style.css). -->
-<!-- YOUR CODE HERE -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dental Security | Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
 
-<!-- 2. In the head, add the script tags for your 2 front-end libraries:
-     Chart.js:  https://cdn.jsdelivr.net/npm/chart.js
-     Your 2nd library (for example Grid.js for the table: its CSS link and its JS script).
-     Check each library's website for the exact tags. -->
-<!-- YOUR CODE HERE -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gridjs/dist/theme/mermaid.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/gridjs/dist/gridjs.umd.js"></script>
+</head>
+<body>
 
-<!-- 3. Same header and nav as every other page. -->
-<!-- YOUR CODE HERE -->
+    <header>
+        <h1>Dental Security</h1>
+        <p>Simple. Focused. Safer.</p>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="about.html">About</a>
+            <a href="help.html">Help</a>
+        </nav>
+    </header>
 
-<!-- 4. "Your Products" section:
-     - a form with a text input (give it an id) and an "Add product" button
-     - an empty list or div (with an id) where your JavaScript will show saved products -->
-<!-- YOUR CODE HERE -->
+    <main>
+        <h2>Dashboard</h2>
 
-<!-- 5. Three stat boxes, each with an id so JavaScript can fill the number in:
-     Relevant Vulnerabilities, Newly Added (30 days), Known Ransomware Use -->
-<!-- YOUR CODE HERE -->
+        <div class="dashboard-top">
 
-<!-- 6. Chart section: a heading "Vulnerabilities by Product" and a <canvas> with an id for Chart.js -->
-<!-- YOUR CODE HERE -->
+            <section class="products">
+                <h3>Your Products</h3>
 
-<!-- 7. Table section: a heading and an empty div with an id where the table library will draw -->
-<!-- YOUR CODE HERE -->
+                <form id="productForm">
+                    <input type="text" id="productName" placeholder="Enter product name" required>
+                    <button type="submit">Add product</button>
+                </form>
 
-<!-- 8. Footer, then at the very bottom of the body: a script tag that loads dashboard.js -->
-<!-- YOUR CODE HERE -->
+                <ul id="productList"></ul>
+            </section>
+
+            <section class="stats">
+                <div class="stat">
+                    <h3>Relevant Vulnerabilities</h3>
+                    <p id="relevantCount">0</p>
+                </div>
+
+                <div class="stat">
+                    <h3>Newly Added (30 days)</h3>
+                    <p id="newCount">0</p>
+                </div>
+
+                <div class="stat">
+                    <h3>Known Ransomware Use</h3>
+                    <p id="ransomwareCount">0</p>
+                </div>
+            </section>
+
+        </div>
+
+        <section class="chart">
+            <h3>Vulnerabilities by Product</h3>
+            <canvas id="vulnerabilityChart"></canvas>
+        </section>
+
+        <section class="table">
+            <h3>Known Vulnerabilities</h3>
+            <div id="vulnerabilityTable"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Data from the CISA Known Exploited Vulnerabilities Catalog</p>
+    </footer>
+
+    <script src="dashboard.js"></script>
+
+</body>
+</html>
+

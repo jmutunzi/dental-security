@@ -1,41 +1,40 @@
-<!-- DEVELOPER MANUAL (docs/developer-manual.md)
-     Audience: a future developer who knows web apps but not YOUR project.
-     Replace each YOUR TEXT HERE. Copy this whole file into the bottom of README.md when done. -->
-
 # Developer Manual
 
-## How to Install
-<!-- What they need first (Node.js, Git, a Supabase account),
-     how to clone the repo, run npm install, and create the .env file
-     (SUPABASE_URL and SUPABASE_KEY). Also what the products table looks like. -->
-YOUR TEXT HERE
+## Setup
 
-## How to Run the Application
-<!-- The command to start it locally and the address to open.
-     How it is deployed on Vercel and which environment variables Vercel needs. -->
-YOUR TEXT HERE
+1. Install Node.js (version 18 or newer) and Git.
+2. Download the project: `git clone https://github.com/jmutunzi/dental-security` then `cd dental-security`.
+3. Run `npm install`.
+4. Create a `.env` file in the main folder with `SUPABASE_URL` and `SUPABASE_KEY` (the anon or publishable key from Supabase, Project Settings, API Keys).
+5. In Supabase, the app uses one table called `products` with these columns: `id` (auto number), `created_at` (timestamp) and `product_name` (text, required).
 
-## How to Run Tests
-<!-- If you wrote tests, the command to run them. If not, say there are no automated tests
-     and explain how you tested by hand (for example with curl and the browser). -->
-YOUR TEXT HERE
+## Run
 
-## Server API
-<!-- For EACH endpoint: method, path, what it does, what it sends back. -->
+Run `npm start` (or `node index.js`) and open localhost:3000.
 
-### GET /products
-YOUR TEXT HERE
+The app is deployed on Vercel from the GitHub repo. Vercel needs `SUPABASE_URL` and `SUPABASE_KEY` added under Settings, Environment Variables. Every push to the main branch deploys again.
 
-### POST /products
-YOUR TEXT HERE
+## API Endpoints
 
-### GET /vulnerabilities
-YOUR TEXT HERE
+- GET /products - View products. Returns every saved product from the Supabase `products` table as a list, for example `[{"id": 1, "created_at": "...", "product_name": "Microsoft Windows"}]`.
+- POST /products - Add products. Send JSON like `{"productName": "Adobe Acrobat"}`. Saves it to Supabase and returns the new row. Returns a 500 error message if it cannot save.
+- GET /vulnerabilities - Get CISA data. Gets the CISA Known Exploited Vulnerabilities feed and returns its list of vulnerabilities (each has `cveID`, `vendorProject`, `product`, `dateAdded`, `shortDescription` and `knownRansomwareCampaignUse`). Returns a 500 error message if CISA cannot be reached.
+
+## Testing
+
+There are no automated tests. I tested by hand:
+
+- Opened each page (Home, Dashboard, About, Help) and checked the links.
+- Added products on the Dashboard and checked that the list, stat boxes, chart and table updated.
+- Tested each API endpoint in the browser and with `curl`, for example `curl -X POST http://localhost:3000/products -H "Content-Type: application/json" -d '{"productName":"Microsoft Windows"}'`.
 
 ## Known Bugs
-<!-- Anything that does not work perfectly yet. -->
-YOUR TEXT HERE
 
-## Roadmap for Future Development
-<!-- What you would add next if you had more time. -->
-YOUR TEXT HERE
+- Product matching is based on names, not software versions. A product has to be typed close to how CISA writes it (for example "Microsoft Windows" or "Adobe Acrobat") to match.
+- There is no way to delete a product yet.
+- There are no user accounts, so everyone who uses the site shares one product list.
+
+## Future Improvements
+
+Add user accounts, product removal, and security notifications.
+
